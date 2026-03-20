@@ -1,0 +1,76 @@
+<main class="flex-shrink-0">
+    <div class="col col-1 " style=" background-color: #FF00b0">_</div>
+    <div class="container">
+        <h1 class="mt-5 "></h1>
+        <div class="row justify-content-center">
+            <div class = "col-4 gx-5 " >
+                <div class="row pt-2 gx-5">
+                    <img src="/imgs/hallo2.jpg" style="width: 300px">
+                </div>
+            </div>
+
+            <div class="col-3">
+                <div class="row fs-4">Wrong Left: {{wrongLeft}}</div>
+                <div class="row">
+                    <div class="container mt-3">
+                    <button type="button" class="btn btn-danger btn-sm"
+                            data-bs-toggle="popover"
+                            title = "Word hint"
+                            data-bs-content= "{{hint}}"
+                            data-bs-placement = "right"
+                            style="width: 30%">show hint
+                    </button>
+                    </div>
+
+                </div>
+                <div class="row fs-4"> New Game </div>
+                <div class="row">
+                    <form action="game/newgame" method="POST">
+                <button class="btn btn-primary" type="submit" style="width: 100%;"> New Game</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-3" >
+                <div class="row fs-4 pb-5">Right:{{right}} Wrong: {{wrong}}</div>
+                <div class="row fs-4">{{hidden}}</div>
+                <div class="row fs-4" style="visibility: {{display}};">Pick a Letter
+                    <select name= "option" style="width: 15%" form="select" style="visibility: {{display}};">
+                    {{#each letters}}
+                            <option value="{{this.letter}}">{{this.letter}}</option>
+                    {{/each}}
+
+                    </select>
+                </div>
+                <div class ="row">
+                    {{#if won}}
+                        <h3>You Have won</h3>
+                    <img src="/imgs/win.gif" style="width: 200px">
+                        {{else if lost}}
+                        <img src="/imgs/gameOver.png" style="width: 200px">
+                    {{/if}}
+                    <img src="{{hang}}" style="width: 200px; visibility: {{display}};">
+
+                </div>
+                <div class ="row" style="visibility: {{display}};">
+                    <form id="select" action="game/guess/{{this.option}}" method="get">
+                    <button class="btn btn-primary" type="submit" style="width: 40%">Pick Letter</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer mt-auto py-3" style="background-color: saddlebrown">
+    <div class="container">
+        <span class="text-muted"></span>
+    </div>
+</footer>
+
+<script>
+    var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+    var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl)
+    });
+</script>
